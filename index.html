@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preload" as="image" href="images/images-raw/img3.jpeg" type="image/jpeg" media="(max-width: 600px)">
+  <link rel="preload" as="image" href="images/images-raw/img3.jpeg" type="image/jpeg" media="(min-width: 601px)">
+  <title>Studio Name | Loc Studio</title>
+  <!-- PERFORMANCE TIP: For maximum page speed, host fonts locally.
+       1. Download from https://gwfh.mranftl.com/fonts (select Latin subset only)
+       2. Place .woff2 files in a /fonts folder next to index.html
+       3. Replace the Google Fonts <link> below with @font-face blocks:
+          @font-face { font-family: "..."; font-display: swap;
+            src: url("fonts/filename.woff2") format("woff2"); }
+       4. Add: <link rel="preload" href="fonts/filename.woff2"
+                    as="font" type="font/woff2" crossorigin>
+       Fonts are currently loaded from Google CDN which works fine but
+       adds a third-party request. Local hosting removes that entirely. -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    button { font-family: inherit; }
+
+    :root {
+      --blk:    #0A0A0A;
+      --blk2:   #141414;
+      --blk3:   #1E1E1E;
+      --gold:   #C9A84C;
+      --gold-lt:#E2C46E;
+      --ivory:  #F5F0E6;
+      --mid:    rgba(245, 240, 230, 0.753);
+      --pad:    clamp(20px, 6vw, 88px);
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--blk);
+      color: var(--ivory);
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      padding: 0 var(--pad);
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background .4s, border-color .4s;
+    }
+
+    .nav.scrolled {
+      background: rgba(10,10,10,.96);
+      border-bottom: 1px solid rgba(201,168,76,.2);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--ivory);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: .65rem;
+      font-weight: 400;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--white);
+      transition: color .2s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-cta {
+      border: 1px solid var(--gold) !important;
+      color: var(--gold) !important;
+      padding: 9px 22px;
+      font-size: .63rem !important;
+      font-weight: 500 !important;
+      letter-spacing: .16em !important;
+      transition: background .2s, color .2s !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--gold) !important;
+      color: var(--blk) !important;
+    }
+
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+      gap: 5px;
+      flex-direction: column;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 22px;
+      height: 1px;
+      background: var(--ivory);
+      transition: all .3s;
+    }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .nav-toggle { display: flex; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        position: fixed;
+        top: 68px;
+        left: 0; right: 0;
+        background: var(--blk2);
+        padding: 28px var(--pad) 36px;
+        border-bottom: 1px solid rgba(201,168,76,.15);
+        gap: 20px;
+        z-index: 199;
+      }
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      filter: brightness(.35) saturate(.8);
+    }
+
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(10,10,10,.5) 0%, rgba(10,10,10,.15) 50%, rgba(10,10,10,.85) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      padding: 120px var(--pad) 80px;
+      max-width: 760px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-size: .6rem;
+      letter-spacing: .38em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 400;
+      margin-bottom: 24px;
+    }
+
+    .hero-eyebrow::before,
+    .hero-eyebrow::after {
+      content: '';
+      width: 30px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.2rem, 8vw, 6.5rem);
+      font-weight: 300;
+      color: var(--ivory);
+      line-height: 1.05;
+      letter-spacing: .04em;
+      margin-bottom: 22px;
+    }
+
+    .hero-h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font-size: .85rem;
+      color: rgba(245, 240, 230, 0.865);
+      line-height: 1.9;
+      max-width: 480px;
+      margin: 0 auto 42px;
+      font-weight: 300;
+    }
+
+    .btn-gold {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--blk);
+      padding: 16px 38px;
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: none;
+      transition: background .2s, transform .2s;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-lt);
+      transform: translateY(-2px);
+    }
+
+    /* SECTION SHARED */
+    .section-tag {
+      font-size: .56rem;
+      letter-spacing: .36em;
+      text-transform: uppercase;
+      font-weight: 400;
+      color: var(--gold);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-tag::before {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .section-h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 300;
+      color: var(--ivory);
+      line-height: 1.1;
+      letter-spacing: .03em;
+    }
+
+    .section-h2 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    /* SERVICES — accordion */
+    .services {
+      background: var(--blk2);
+      padding: clamp(64px, 10vw, 120px) var(--pad);
+    }
+
+    .svc-head {
+      margin-bottom: clamp(36px, 6vw, 56px);
+    }
+
+    .svc-accordion {
+      border-top: 1px solid rgba(201,168,76,.18);
+    }
+
+    .svc-item {
+      border-bottom: 1px solid rgba(201,168,76,.18);
+    }
+
+    .svc-trigger {
+      width: 100%;
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 0;
+      gap: 20px;
+      transition: background .2s;
+    }
+
+    .svc-trigger:hover { background: rgba(201,168,76,.03); }
+
+    .svc-trigger-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      text-align: left;
+    }
+
+    .svc-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      color: rgba(201, 168, 76, 0.757);
+      font-weight: 400;
+      letter-spacing: .08em;
+      width: 28px;
+      flex-shrink: 0;
+    }
+
+    .svc-trigger-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+      font-weight: 400;
+      color: var(--ivory);
+      letter-spacing: .02em;
+      transition: color .2s;
+    }
+
+    .svc-item.open .svc-trigger-name { color: var(--gold); }
+
+    .svc-trigger-price {
+      font-size: .72rem;
+      color: rgba(245, 240, 230, 0.849);
+      font-weight: 300;
+      white-space: nowrap;
+    }
+
+    .svc-icon {
+      font-size: 1.2rem;
+      color: var(--gold);
+      transition: transform .35s;
+      flex-shrink: 0;
+    }
+
+    .svc-item.open .svc-icon { transform: rotate(45deg); }
+
+    .svc-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows .35s ease;
+    }
+
+    .svc-item.open .svc-body {
+      grid-template-rows: 1fr;
+    }
+
+    .svc-body-inner {
+      overflow: hidden;
+    }
+
+    .svc-body-content {
+      padding: 0 0 28px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .svc-desc {
+      font-size: .8rem;
+      color: rgba(245,240,230,.55);
+      line-height: 1.85;
+      font-weight: 300;
+      max-width: 520px;
+    }
+
+    .svc-book-btn {
+      align-self: flex-start;
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 10px 26px;
+      font-size: .64rem;
+      font-weight: 500;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .2s, color .2s;
+    }
+
+    .svc-book-btn:hover {
+      background: var(--gold);
+      color: var(--blk);
+    }
+
+    /* GALLERY — carousel */
+    .gallery {
+      background: var(--blk);
+      padding: clamp(64px, 10vw, 120px) var(--pad);
+    }
+
+    .gal-head {
+      margin-bottom: clamp(36px, 6vw, 56px);
+    }
+
+    .gal-carousel-wrap {
+      position: relative;
+    }
+
+    .gal-track-outer {
+      overflow: hidden;
+      border-radius: 0;
+    }
+
+    .gal-track {
+      display: flex;
+      gap: 16px;
+      transition: transform .5s cubic-bezier(.4,0,.2,1);
+    }
+
+    .gal-slide {
+      flex: 0 0 calc(100% - 0px);
+      aspect-ratio: 4/5;
+      overflow: hidden;
+      position: relative;
+    }
+
+    @media (min-width: 600px) {
+      .gal-slide { flex: 0 0 calc(50% - 8px); }
+    }
+
+    @media (min-width: 900px) {
+      .gal-slide { flex: 0 0 calc(33.333% - 11px); }
+    }
+
+    .gal-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      transition: transform .6s ease;
+      filter: brightness(.85) saturate(.9);
+    }
+
+    .gal-slide:hover img {
+      transform: scale(1.05);
+      filter: brightness(.95) saturate(1);
+    }
+
+    .gal-slide::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(201,168,76,0);
+      transition: border-color .3s;
+      pointer-events: none;
+    }
+
+    .gal-slide:hover::after { border-color: rgba(201,168,76,.5); }
+
+    .gal-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 28px;
+    }
+
+    .gal-dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .gal-dot {
+      width: 6px;
+      height: 6px;
+      background: rgba(201,168,76,.25);
+      border-radius: 50%;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+      border: none;
+      padding: 0;
+    }
+
+    .gal-dot.active {
+      background: var(--gold);
+      transform: scale(1.3);
+    }
+
+    .gal-arrows {
+      display: flex;
+      gap: 10px;
+    }
+
+    .gal-arrow {
+      width: 44px;
+      height: 44px;
+      background: none;
+      border: 1px solid rgba(201,168,76,.3);
+      color: var(--gold);
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .2s, border-color .2s;
+    }
+
+    .gal-arrow:hover {
+      background: rgba(201,168,76,.1);
+      border-color: var(--gold);
+    }
+
+    /* POLICIES — accordion */
+    .policies {
+      background: var(--blk2);
+      padding: clamp(64px, 10vw, 120px) var(--pad);
+    }
+
+    .pol-head { margin-bottom: clamp(36px, 6vw, 56px); }
+
+    .pol-accordion { border-top: 1px solid rgba(201,168,76,.15); }
+
+    .pol-item { border-bottom: 1px solid rgba(201,168,76,.15); }
+
+    .pol-trigger {
+      width: 100%;
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 0;
+      gap: 20px;
+      text-align: left;
+    }
+
+    .pol-q {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+      font-weight: 400;
+      color: var(--ivory);
+      letter-spacing: .02em;
+      transition: color .2s;
+    }
+
+    .pol-item.open .pol-q { color: var(--gold); }
+
+    .pol-chevron {
+      font-size: 1.1rem;
+      color: var(--gold);
+      transition: transform .3s;
+      flex-shrink: 0;
+    }
+
+    .pol-item.open .pol-chevron { transform: rotate(180deg); }
+
+    .pol-ans {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows .3s ease;
+    }
+
+    .pol-item.open .pol-ans { grid-template-rows: 1fr; }
+
+    .pol-ans-inner { overflow: hidden; }
+
+    .pol-ans-text {
+      font-size: .79rem;
+      color: rgba(245,240,230,.5);
+      line-height: 1.9;
+      font-weight: 300;
+      padding-bottom: 22px;
+      max-width: 600px;
+    }
+
+    .pol-ans-text strong { color: var(--gold-lt); font-weight: 500; }
+
+    /* CONTACT */
+    .contact {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: var(--blk);
+      padding: clamp(64px, 10vw, 120px) var(--pad);
+    }
+
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 52px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 700px) {
+      .contact-inner { grid-template-columns: 1fr 1fr; }
+    }
+
+    .contact-form-box {
+      background: var(--blk2);
+      border: 1px solid rgba(201, 168, 76, 0.348);
+      padding: 40px 36px;
+    }
+
+    .contact-form-box .form-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem;
+      font-weight: 400;
+      color: var(--ivory);
+      margin-bottom: 28px;
+      line-height: 1.2;
+    }
+
+    .contact-form-box .form-title em { font-style: italic; color: var(--gold); }
+
+    .form-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 7px; }
+
+    .field label {
+      font-size: .78rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      font-weight: 400;
+      color: rgba(245, 240, 230, 0.889);
+    }
+
+    .field input,
+    .field textarea {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(201, 168, 76, 0.563);
+      padding: 10px 0;
+      font-family: 'Poppins', sans-serif;
+      font-size: .8rem;
+      color: var(--ivory);
+      outline: none;
+      transition: border-color .2s;
+      width: 100%;
+    }
+
+    .field input:focus,
+    .field textarea:focus { border-color: var(--gold); }
+
+    .field input::placeholder,
+    .field textarea::placeholder { color: rgba(245, 240, 230, 0.574); }
+
+    .field textarea { resize: vertical; min-height: 100px; }
+
+    .form-submit {
+      margin-top: 8px;
+      background: var(--gold);
+      color: var(--blk);
+      border: none;
+      padding: 14px 34px;
+      font-size: .68rem;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .2s;
+      align-self: flex-start;
+    }
+
+    .form-submit:hover { background: var(--gold-lt); }
+
+    .contact-info-side {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      padding-top: 8px;
+    }
+
+    .ci-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 300;
+      color: var(--ivory);
+      line-height: 1.2;
+      letter-spacing: .03em;
+    }
+
+    .ci-heading em { font-style: italic; color: var(--gold); }
+
+    .ci-sub {
+      font-size: .78rem;
+      color: rgba(245, 240, 230, 0.783);
+      line-height: 1.9;
+      font-weight: 300;
+      margin-top: -16px;
+    }
+
+    .ci-links {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .ci-link {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: .8rem;
+      color: rgba(245, 240, 230, 0.949);
+      transition: color .2s;
+    }
+
+    .ci-link:hover { color: var(--gold); }
+
+    .ci-link-icon {
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(201, 168, 76, 0.688);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .9rem;
+      flex-shrink: 0;
+      transition: border-color .2s;
+    }
+
+    .ci-link:hover .ci-link-icon { border-color: var(--gold); }
+
+    .socials {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .social-btn {
+      border: 1px solid rgba(201, 168, 76, 0.529);
+      color: rgba(245, 240, 230, 0.902);
+      padding: 9px 18px;
+      font-size: .65rem;
+      font-weight: 400;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      background: none;
+      transition: border-color .2s, color .2s;
+    }
+
+    .social-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* FOOTER */
+    footer {
+      background: var(--blk2);
+      border-top: 1px solid rgba(201,168,76,.15);
+      padding: 36px var(--pad);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      text-align: center;
+    }
+
+    .foot-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--ivory);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .foot-divider {
+      width: 40px;
+      height: 1px;
+      background: rgba(201,168,76,.35);
+    }
+
+    .foot-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .foot-links a {
+      font-size: .62rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(245, 240, 230, 0.713);
+      transition: color .2s;
+    }
+
+    .foot-links a:hover { color: var(--gold); }
+
+    .foot-copy {
+      font-size: .62rem;
+      color: rgba(245, 240, 230, 0.785);
+      letter-spacing: .06em;
+    }
+
+    /* BOOKING MODAL */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.75);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      background: var(--blk2);
+      border: 1px solid rgba(201,168,76,.25);
+      width: 100%;
+      max-width: 540px;
+      animation: modalIn .3s ease;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 28px;
+      border-bottom: 1px solid rgba(201,168,76,.15);
+    }
+
+    .modal-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: var(--ivory);
+      letter-spacing: .06em;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      color: rgba(245,240,230,.4);
+      cursor: pointer;
+      transition: color .2s;
+    }
+
+    .modal-close:hover { color: var(--gold); }
+
+    .modal-body {
+      padding: 40px 28px;
+      min-height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .acuity-placeholder {
+      width: 100%;
+      text-align: center;
+      border: 1px dashed rgba(201,168,76,.25);
+      padding: 52px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .ph-icon { font-size: 2rem; }
+
+    .ph-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--ivory);
+    }
+
+    .ph-sub {
+      font-size: .73rem;
+      color: rgba(245,240,230,.4);
+      max-width: 320px;
+    }
+
+    /* SCROLL TO TOP */
+    #scrollTop {
+      position: fixed;
+      bottom: 26px;
+      right: 26px;
+      z-index: 400;
+      width: 46px;
+      height: 46px;
+      background: var(--gold);
+      color: var(--blk);
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(201,168,76,.3);
+      transition: background .2s, transform .2s;
+    }
+
+    #scrollTop:hover {
+      background: var(--gold-lt);
+      transform: translateY(-3px);
+    }
+  
+/* ════════════════════════════════
+   LIGHTBOX
+════════════════════════════════ */
+[data-lb] { cursor: pointer; }
+
+#lb {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  background: rgba(0,0,0,.93);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+#lb.open { display: flex; }
+
+#lb-img {
+  max-width: min(90vw, 1000px);
+  max-height: 88vh;
+  object-fit: contain;
+  display: block;
+}
+
+#lb-close {
+  position: absolute;
+  top: 16px; right: 22px;
+  background: none; border: none;
+  color: #fff; font-size: 2.2rem;
+  cursor: pointer; line-height: 1;
+  opacity: .6; transition: opacity .2s;
+  z-index: 1; padding: 4px 8px;
+  font-family: inherit;
+}
+
+#lb-close:hover { opacity: 1; }
+
+#lb-prev, #lb-next {
+  position: absolute;
+  top: 50%; transform: translateY(-50%);
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.15);
+  color: #fff; font-size: 1.1rem;
+  cursor: pointer; padding: 16px 20px;
+  transition: background .2s;
+  z-index: 1; font-family: inherit;
+}
+
+#lb-prev { left: 14px; }
+#lb-next { right: 14px; }
+#lb-prev:hover, #lb-next:hover { background: rgba(255,255,255,.2); }
+
+#lb-counter {
+  position: absolute;
+  bottom: 18px; left: 50%;
+  transform: translateX(-50%);
+  font-size: .66rem;
+  letter-spacing: .2em;
+  color: rgba(255,255,255,.45);
+  text-transform: uppercase;
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  #lb-prev { left: 4px; padding: 12px 14px; }
+  #lb-next { right: 4px; padding: 12px 14px; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav class="nav" id="mainNav">
+  <div class="nav-brand">Studio Name</div>
+  <button class="nav-toggle" onclick="toggleNav()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#policies">Policies</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#services" class="nav-cta">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-bg">
+    <picture>
+              <img src="images/images-raw/img3.jpeg" alt="Hero background" decoding="async" onerror="picFallback(this)">
+            </picture>
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Loc Specialist & Natural Hair Studio</div>
+    <h1 class="hero-h1">Your Locs.<br><em>Perfected.</em></h1>
+    <p class="hero-sub">Expert loc care for every stage of your journey — from starters to mature locs. Precision, patience, and intention in every appointment.</p>
+    <a href="#services" class="btn-gold">View Services</a>
+  </div>
+</section>
+
+<!-- ═══ SERVICES ═══ -->
+<section class="services" id="services">
+  <div class="svc-head">
+    <div class="section-tag">What I Offer</div>
+    <h2 class="section-h2">Services <em>& Pricing</em></h2>
+  </div>
+  <div class="svc-accordion">
+    <div class="svc-item">
+      <button class="svc-trigger" onclick="toggleSvc(this)">
+        <div class="svc-trigger-left">
+          <span class="svc-num">01</span>
+          <span class="svc-trigger-name">Starter Locs</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:20px">
+          <span class="svc-trigger-price">Starting at $200</span>
+          <span class="svc-icon">+</span>
+        </div>
+      </button>
+      <div class="svc-body">
+        <div class="svc-body-inner">
+          <div class="svc-body-content">
+            <p class="svc-desc">Begin your loc journey with a clean, intentional foundation — properly sectioned and sized for your hair type and desired style.</p>
+            <button class="svc-book-btn" onclick="openBooking()">Book This Service</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="svc-item">
+      <button class="svc-trigger" onclick="toggleSvc(this)">
+        <div class="svc-trigger-left">
+          <span class="svc-num">02</span>
+          <span class="svc-trigger-name">Loc Retwist</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:20px">
+          <span class="svc-trigger-price">Starting at $85</span>
+          <span class="svc-icon">+</span>
+        </div>
+      </button>
+      <div class="svc-body">
+        <div class="svc-body-inner">
+          <div class="svc-body-content">
+            <p class="svc-desc">Keep your locs looking neat and healthy with a precise retwist tailored to your growth pattern and loc thickness.</p>
+            <button class="svc-book-btn" onclick="openBooking()">Book This Service</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="svc-item">
+      <button class="svc-trigger" onclick="toggleSvc(this)">
+        <div class="svc-trigger-left">
+          <span class="svc-num">03</span>
+          <span class="svc-trigger-name">Interlocking</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:20px">
+          <span class="svc-trigger-price">Starting at $100</span>
+          <span class="svc-icon">+</span>
+        </div>
+      </button>
+      <div class="svc-body">
+        <div class="svc-body-inner">
+          <div class="svc-body-content">
+            <p class="svc-desc">Long-lasting loc maintenance using the interlocking method — ideal for fine locs, active lifestyles, and clients who prefer longer time between appointments.</p>
+            <button class="svc-book-btn" onclick="openBooking()">Book This Service</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="svc-item">
+      <button class="svc-trigger" onclick="toggleSvc(this)">
+        <div class="svc-trigger-left">
+          <span class="svc-num">04</span>
+          <span class="svc-trigger-name">Loc Repair</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:20px">
+          <span class="svc-trigger-price">Starting at $65</span>
+          <span class="svc-icon">+</span>
+        </div>
+      </button>
+      <div class="svc-body">
+        <div class="svc-body-inner">
+          <div class="svc-body-content">
+            <p class="svc-desc">Restore thinning, broken, or damaged locs with targeted repair techniques that strengthen the base and preserve your hair's integrity.</p>
+            <button class="svc-book-btn" onclick="openBooking()">Book This Service</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="svc-item">
+      <button class="svc-trigger" onclick="toggleSvc(this)">
+        <div class="svc-trigger-left">
+          <span class="svc-num">05</span>
+          <span class="svc-trigger-name">Loc Styling & Updos</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:20px">
+          <span class="svc-trigger-price">Starting at $75</span>
+          <span class="svc-icon">+</span>
+        </div>
+      </button>
+      <div class="svc-body">
+        <div class="svc-body-inner">
+          <div class="svc-body-content">
+            <p class="svc-desc">Updos, sets, and creative styles that highlight the full versatility of your locs — for everyday wear or special occasions.</p>
+            <button class="svc-book-btn" onclick="openBooking()">Book This Service</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ GALLERY ═══ -->
+<section class="gallery" id="gallery">
+  <div class="gal-head">
+    <div class="section-tag">The Portfolio</div>
+    <h2 class="section-h2">Recent <em>Work</em></h2>
+  </div>
+  <div class="gal-carousel-wrap">
+    <div class="gal-track-outer">
+      <div class="gal-track" id="galTrack">
+        <div class="gal-slide" data-lb="" onclick="openLb(0)"><picture>
+              <img src="images/images-raw/img1.jpeg" alt="Hair work" decoding="async" loading="lazy" onerror="picFallback(this)">
+            </picture></div>
+        <div class="gal-slide" data-lb="" onclick="openLb(1)"><picture>
+              <img src="images/images-raw/img2.jpeg" alt="Hair work" decoding="async" loading="lazy" onerror="picFallback(this)">
+            </picture></div>
+        <div class="gal-slide" data-lb="" onclick="openLb(2)"><picture>
+              <img src="images/images-raw/img3.jpeg" alt="Hair work" decoding="async" onerror="picFallback(this)">
+            </picture></div>
+        <div class="gal-slide" data-lb="" onclick="openLb(3)"><picture>
+              <img src="images/images-raw/img4.jpeg" alt="Hair work" decoding="async" loading="lazy" onerror="picFallback(this)">
+            </picture></div>
+        <div class="gal-slide" data-lb="" onclick="openLb(4)"><picture>
+              <img src="images/images-raw/img5.jpeg" alt="Hair work" decoding="async" loading="lazy" onerror="picFallback(this)">
+            </picture></div>
+        <div class="gal-slide" data-lb="" onclick="openLb(5)"><picture>
+              <img src="images/images-raw/img6.jpeg" alt="Hair work" decoding="async" loading="lazy" onerror="picFallback(this)">
+            </picture></div>
+      </div>
+    </div>
+    <div class="gal-controls">
+      <div class="gal-dots" id="galDots"></div>
+      <div class="gal-arrows">
+        <button class="gal-arrow" onclick="galMove(-1)">←</button>
+        <button class="gal-arrow" onclick="galMove(1)">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ POLICIES ═══ -->
+<section class="policies" id="policies">
+  <div class="pol-head">
+    <div class="section-tag">Studio Rules</div>
+    <h2 class="section-h2">Booking <em>Policies</em></h2>
+  </div>
+  <div class="pol-accordion">
+    <div class="pol-item">
+      <button class="pol-trigger" onclick="togglePol(this)">
+        <span class="pol-q">Is a deposit required?</span>
+        <span class="pol-chevron">▾</span>
+      </button>
+      <div class="pol-ans">
+        <div class="pol-ans-inner">
+          <p class="pol-ans-text">Yes. A <strong>non-refundable deposit</strong> is required to secure all appointments. It applies toward your total balance on the day of service — never lost, just locked in for you.</p>
+        </div>
+      </div>
+    </div>
+    <div class="pol-item">
+      <button class="pol-trigger" onclick="togglePol(this)">
+        <span class="pol-q">What is your cancellation policy?</span>
+        <span class="pol-chevron">▾</span>
+      </button>
+      <div class="pol-ans">
+        <div class="pol-ans-inner">
+          <p class="pol-ans-text">Please provide at least <strong>48 hours notice</strong> to cancel or reschedule. Late cancellations will forfeit the deposit. No-shows require a new deposit to rebook.</p>
+        </div>
+      </div>
+    </div>
+    <div class="pol-item">
+      <button class="pol-trigger" onclick="togglePol(this)">
+        <span class="pol-q">What happens if I'm late?</span>
+        <span class="pol-chevron">▾</span>
+      </button>
+      <div class="pol-ans">
+        <div class="pol-ans-inner">
+          <p class="pol-ans-text">A <strong>10-minute grace period</strong> is provided. Arrivals past 15 minutes may result in rescheduling and a new deposit requirement for the next appointment.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section class="contact" id="contact">
+  <div style="margin-bottom:clamp(36px,6vw,56px)">
+    <div class="section-tag">Get In Touch</div>
+    <h2 class="section-h2">Let's <em>Connect</em></h2>
+  </div>
+  <div class="contact-inner">
+    <div class="contact-form-box">
+      <div class="form-title">Send a <em>Message</em></div>
+      <form class="form-fields" action="https://formspree.io/f/REPLACE_WITH_FORM_ID" method="POST">
+        <div class="field">
+          <label>Your Name</label>
+          <input type="text" name="name" placeholder="Full name" required>
+        </div>
+        <div class="field">
+          <label>Email Address</label>
+          <input type="email" name="email" placeholder="your@email.com" required>
+        </div>
+        <div class="field">
+          <label>Phone Number</label>
+          <input type="tel" name="phone" placeholder="(000) 000-0000">
+        </div>
+        <div class="field">
+          <label>Message</label>
+          <textarea name="message" placeholder="What service are you interested in?"></textarea>
+        </div>
+        <button type="submit" class="form-submit">Send Message</button>
+      </form>
+    </div>
+
+    <div class="contact-info-side">
+      <div class="ci-heading">Ready to Start<br>Your <em>Loc Journey?</em></div>
+      <p class="ci-sub">Have questions about your locs or ready to book? Reach out and I'll get back to you as soon as possible.</p>
+      <div class="ci-links">
+        <a href="tel:+10000000000" class="ci-link">
+          <div class="ci-link-icon">📞</div>
+          <span>(000) 000-0000 — Call</span>
+        </a>
+        <a href="sms:+10000000000" class="ci-link">
+          <div class="ci-link-icon">💬</div>
+          <span>Text to Book Fast</span>
+        </a>
+        <a href="/cdn-cgi/l/email-protection#167e737a7a7956656263727f7978777b733875797b" class="ci-link">
+          <div class="ci-link-icon">✉️</div>
+          <span><span class="__cf_email__" data-cfemail="7c14191010133c0f0809181513121d1119521f1311">[email&#160;protected]</span></span>
+        </a>
+      </div>
+      <div>
+        <div style="font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(245, 240, 230, 0.744);margin-bottom:12px">Follow Along</div>
+        <div class="socials">
+          <a href="#" class="social-btn">Instagram</a>
+          <a href="#" class="social-btn">TikTok</a>
+          <a href="#" class="social-btn">Facebook</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="foot-brand">Studio Name</div>
+  <div class="foot-divider"></div>
+  <ul class="foot-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#policies">Policies</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="foot-copy">© 2025 Studio Name. All rights reserved.</div>
+</footer>
+
+<!-- ═══ BOOKING MODAL ═══ -->
+<div class="modal-overlay" id="bookingModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title">Book Your Appointment</div>
+      <button class="modal-close" onclick="closeBooking()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="acuity-placeholder">
+        <div class="ph-icon">📅</div>
+        <div class="ph-title">Acuity Scheduling</div>
+        <div class="ph-sub">Your booking widget goes here. Replace this block with your Acuity embed code.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SCROLL TO TOP ═══ -->
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+/* NAV */
+function toggleNav() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+window.addEventListener('scroll', function() {
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+/* ACCORDION — services */
+function toggleSvc(btn) {
+  var item = btn.closest('.svc-item');
+  var isOpen = item.classList.contains('open');
+  document.querySelectorAll('.svc-item.open').forEach(function(el) { el.classList.remove('open'); });
+  if (!isOpen) item.classList.add('open');
+}
+
+/* CAROUSEL */
+var galIndex = 0;
+var galTotal = 6;
+var galVisible = 1;
+
+function getGalVisible() {
+  if (window.innerWidth >= 900) return 3;
+  if (window.innerWidth >= 600) return 2;
+  return 1;
+}
+
+function galMove(dir) {
+  galVisible = getGalVisible();
+  var maxIndex = galTotal - galVisible;
+  galIndex = Math.max(0, Math.min(galIndex + dir, maxIndex));
+  updateGal();
+}
+
+function updateGal() {
+  galVisible = getGalVisible();
+  var slides = document.querySelectorAll('.gal-slide');
+  var slideWidth = slides[0] ? slides[0].offsetWidth + 16 : 0;
+  document.getElementById('galTrack').style.transform = 'translateX(-' + (galIndex * slideWidth) + 'px)';
+  var dots = document.querySelectorAll('.gal-dot');
+  dots.forEach(function(d, i) { d.classList.toggle('active', i === galIndex); });
+}
+
+function buildDots() {
+  galVisible = getGalVisible();
+  var dotsEl = document.getElementById('galDots');
+  dotsEl.innerHTML = '';
+  var count = galTotal - galVisible + 1;
+  for (var i = 0; i < count; i++) {
+    var btn = document.createElement('button');
+    btn.className = 'gal-dot' + (i === 0 ? ' active' : '');
+    btn.dataset.i = i;
+    btn.addEventListener('click', function() {
+      galIndex = parseInt(this.dataset.i);
+      updateGal();
+    });
+    dotsEl.appendChild(btn);
+  }
+}
+
+buildDots();
+window.addEventListener('resize', function() { buildDots(); updateGal(); });
+
+/* ACCORDION — policies */
+function togglePol(btn) {
+  var item = btn.closest('.pol-item');
+  item.classList.toggle('open');
+}
+
+/* BOOKING MODAL */
+function openBooking() {
+  document.getElementById('bookingModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeBooking() {
+  document.getElementById('bookingModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('bookingModal').addEventListener('click', function(e) {
+  if (e.target === this) closeBooking();
+});
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeBooking();
+});
+
+/* ── LIGHTBOX ── */
+var lbSrcs = [];
+var lbIdx  = 0;
+
+function initLbSrcs() {
+  lbSrcs = Array.from(document.querySelectorAll('[data-lb]')).map(function(el) {
+    var img = el.querySelector('img');
+    return img ? img.src : '';
+  }).filter(Boolean);
+}
+
+function openLb(idx) {
+  if (lbSrcs.length === 0) initLbSrcs();
+  lbIdx = ((idx % lbSrcs.length) + lbSrcs.length) % lbSrcs.length;
+  document.getElementById('lb-img').src = lbSrcs[lbIdx];
+  document.getElementById('lb-counter').textContent = (lbIdx + 1) + ' / ' + lbSrcs.length;
+  document.getElementById('lb').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLb() {
+  document.getElementById('lb').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function lbNav(dir) {
+  lbIdx = ((lbIdx + dir) % lbSrcs.length + lbSrcs.length) % lbSrcs.length;
+  document.getElementById('lb-img').src = lbSrcs[lbIdx];
+  document.getElementById('lb-counter').textContent = (lbIdx + 1) + ' / ' + lbSrcs.length;
+}
+
+document.getElementById('lb').addEventListener('click', function(e) {
+  if (e.target === this) closeLb();
+});
+
+document.addEventListener('keydown', function(e) {
+  if (!document.getElementById('lb').classList.contains('open')) return;
+  if (e.key === 'ArrowLeft')  lbNav(-1);
+  if (e.key === 'ArrowRight') lbNav(1);
+  if (e.key === 'Escape')     closeLb();
+});
+
+
+/* ── AUTOMATIC WebP FALLBACK ──
+   If a WebP source fails (file not yet in images-webp/), this clears
+   the <source> elements so the browser falls back to img.src (images-raw).
+   When WebP files are added to images-webp/, they load automatically.     */
+function picFallback(img) {
+  if (img.dataset.fbDone) return;
+  img.dataset.fbDone = '1';
+  var pic = img.closest ? img.closest('picture') : img.parentNode;
+  if (pic && pic.tagName === 'PICTURE') {
+    pic.querySelectorAll('source').forEach(function(s) { s.srcset = ''; });
+  }
+  var raw = img.src;
+  img.src = '';
+  img.src = raw;
+}
+
+</script>
+
+<!-- ═══ LIGHTBOX ═══ -->
+<div id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button id="lb-close" onclick="closeLb()" aria-label="Close">&#215;</button>
+  <button id="lb-prev"  onclick="lbNav(-1)"  aria-label="Previous">&#8592;</button>
+  <button id="lb-next"  onclick="lbNav(1)"   aria-label="Next">&#8594;</button>
+  <img id="lb-img" src="" alt="Selected image">
+  <span id="lb-counter"></span>
+</div>
+</body>
+</html>
